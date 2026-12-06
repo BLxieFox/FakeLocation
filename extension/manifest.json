@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "坐标定位模拟器",
+  "version": "1.2.0",
+  "description": "在地图上选点或输入经纬度，模拟网页通过浏览器定位 API 读取的位置。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://t0.tianditu.gov.cn/*", "https://api.tianditu.gov.cn/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; worker-src 'self'; connect-src https://t0.tianditu.gov.cn https://api.tianditu.gov.cn; img-src 'self' https://t0.tianditu.gov.cn data: blob:;"
+  },
+  "action": {
+    "default_title": "坐标定位模拟器",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/pin-16.png", "32": "icons/pin-32.png" }
+  },
+  "icons": {
+    "16": "icons/pin-16.png",
+    "32": "icons/pin-32.png",
+    "48": "icons/pin-48.png",
+    "128": "icons/pin-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["geolocation.js"]
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "js": ["coordinates.js", "bridge.js"]
+    }
+  ]
+}

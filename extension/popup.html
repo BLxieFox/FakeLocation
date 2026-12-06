@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坐标定位模拟器</title>
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="coordinates.js" defer></script>
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/pin-48.png" alt="" width="40" height="40">
+      <div>
+        <h1>坐标定位模拟器</h1>
+        <p>在地图选点，或手动输入经纬度</p>
+      </div>
+    </header>
+    <section class="status" aria-label="定位状态" aria-live="polite" aria-atomic="true">
+      <span class="dot" aria-hidden="true"></span>
+      <div><strong id="status-text">正在读取设置…</strong><span id="active-point"></span></div>
+    </section>
+    <section class="map-picker" aria-labelledby="map-title">
+      <div class="map-toolbar">
+        <h2 id="map-title">天地图选点</h2>
+        <button type="button" id="toggle-config" class="map-tool" aria-controls="provider-config" aria-expanded="false">地图设置</button>
+      </div>
+      <form id="provider-config" class="provider-config" hidden novalidate>
+        <label for="provider-token">天地图 Key</label>
+        <div class="control-row">
+          <input id="provider-token" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="输入你申请的 Key" aria-describedby="token-message">
+          <button class="map-tool" type="submit">保存 Key</button>
+        </div>
+        <p id="token-message" class="small-note" role="status">请在<a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener noreferrer">天地图官网</a>申请允许地图瓦片和地名搜索的 Key。</p>
+      </form>
+      <form id="place-search" class="place-search" role="search">
+        <label for="place-query" class="sr-only">搜索地名</label>
+        <div class="control-row">
+          <input id="place-query" type="search" maxlength="100" placeholder="输入城市＋地名，如 北京 天安门" disabled autocomplete="off" spellcheck="false">
+          <button id="search-button" class="map-tool" type="submit" disabled>搜索</button>
+        </div>
+        <p id="search-message" class="small-note" role="status" hidden></p>
+      </form>
+      <ul id="place-results" aria-label="地名搜索结果" hidden></ul>
+      <div class="map-shell">
+        <div id="location-map" aria-describedby="map-message"></div>
+        <span class="crosshair" aria-hidden="true"></span>
+        <div class="map-layers" role="group" aria-label="底图类型">
+          <button type="button" class="map-tool" data-mode="street" aria-pressed="true" disabled>街道</button>
+          <button type="button" class="map-tool" data-mode="satellite" aria-pressed="false" disabled>卫星</button>
+        </div>
+        <div class="map-attribution" aria-label="地图数据来源">
+          © <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener noreferrer">国家地理信息公共服务平台 · 天地图</a>
+        </div>
+      </div>
+      <div class="map-help">
+        <p id="map-message" role="status">正在读取天地图设置…</p>
+        <div class="map-help-actions">
+          <button type="button" id="reload-map" class="map-tool" hidden>重试</button>
+          <button type="button" id="pick-center" class="map-tool" disabled>选中地图中心</button>
+        </div>
+      </div>
+    </section>
+    <form id="location-form" novalidate>
+      <fieldset id="controls" disabled>
+        <div class="fields">
+          <label for="latitude">纬度 <small>−90 至 90</small>
+            <input id="latitude" type="text" inputmode="decimal" placeholder="39.9042" autocomplete="off" spellcheck="false" required>
+          </label>
+          <label for="longitude">经度 <small>−180 至 180</small>
+            <input id="longitude" type="text" inputmode="decimal" placeholder="116.4074" autocomplete="off" spellcheck="false" required>
+          </label>
+        </div>
+        <p id="feedback" role="alert" hidden></p>
+        <div class="location-actions">
+          <button type="submit" class="primary">保存并启用</button>
+          <button type="button" id="disable" class="secondary" disabled>恢复正常定位</button>
+        </div>
+      </fieldset>
+    </form>
+    <footer>网页仍需定位授权。若页面缓存了位置，请刷新。不会改变 IP 地址。</footer>
+  </main>
+</body>
+</html>
